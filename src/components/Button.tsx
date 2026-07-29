@@ -1,7 +1,10 @@
 import type { ComponentProps } from "react";
 import { twMerge } from "tailwind-merge";
+import z from "zod";
 
-type Variant = "primary" | "secondary" | "ghost-destructive";
+const VariantSchema = z.literal(["primary", "secondary", "ghost-destructive"]);
+
+type Variant = z.infer<typeof VariantSchema>;
 
 type ButtonProps = {
 	variant?: Variant;

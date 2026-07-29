@@ -1,13 +1,22 @@
 import { createContext, useContext } from "react";
+import z from "zod";
 
-export type Habit = { id: string; name: string; completions: Date[] };
+const HabitSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    completions: z.array(z.date())
+})
 
-type Context = {
-    habits: Habit[];
-    addHabit: (name: string) => void;
-    deleteHabit: (id: string) => void;
-    toggleHabit: (id: string, date: Date) => void;
-};
+export type Habit = z.infer<typeof HabitSchema>
+
+const ContextSchema = z.object({
+    habits: z.array(HabitSchema),
+    addHabit: z.function({input: [z.string()], output: z.void()}),
+    deleteHabit: z.function({input: [z.string()], output: z.void()}),
+    toggleHabit: z.function({input: [z.string(), z.date()], output: z.void()}),
+})
+
+type Context = z.infer<typeof ContextSchema>;
 
 export const HabitContext = createContext<null | Context>(null);
 
