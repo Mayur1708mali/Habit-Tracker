@@ -1,18 +1,9 @@
+import { useHabits } from "../context/useHabits";
 import HabitItem from "./HabitItem";
 
-export type Habit = { id: string; name: string; completions: Date[] };
+export default function HabitList() {
+	const { habits } = useHabits();
 
-type HabitListProps = {
-	habits: Habit[];
-	deleteHabit: (id: string) => void;
-	toggleHabit: (id: string, date: Date) => void;
-};
-
-export default function HabitList({
-	habits,
-	toggleHabit,
-	deleteHabit,
-}: HabitListProps) {
 	if (habits.length === 0) {
 		return (
 			<p className="text-center text-zinc-50 py-12">
@@ -24,12 +15,7 @@ export default function HabitList({
 	return (
 		<div className="flex flex-col gap-3">
 			{habits.map((h) => (
-				<HabitItem
-					key={h.id}
-					habit={h}
-					toggleHabit={toggleHabit}
-					deleteHabit={deleteHabit}
-				/>
+				<HabitItem key={h.id} habit={h} />
 			))}
 		</div>
 	);

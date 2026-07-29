@@ -1,3 +1,4 @@
+import { type Habit, useHabits } from "../context/useHabits";
 import Button from "./Button";
 import {
 	eachDayOfInterval,
@@ -9,12 +10,8 @@ import {
 	subDays,
 } from "date-fns";
 
-import { type Habit } from "./HabitList";
-
 type HabitItemProps = {
 	habit: Habit;
-	deleteHabit: (id: string) => void;
-	toggleHabit: (id: string, date: Date) => void;
 };
 
 const getStreak = (completions: Date[]) => {
@@ -29,11 +26,9 @@ const getStreak = (completions: Date[]) => {
 	return streak;
 };
 
-export default function HabitItem({
-	habit,
-	toggleHabit,
-	deleteHabit,
-}: HabitItemProps) {
+export default function HabitItem({ habit }: HabitItemProps) {
+	const { deleteHabit, toggleHabit } = useHabits();
+
 	const visibleDates = eachDayOfInterval({
 		start: startOfWeek(new Date(), { weekStartsOn: 1 }),
 		end: endOfWeek(new Date(), { weekStartsOn: 1 }),
